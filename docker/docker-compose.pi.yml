@@ -1,0 +1,21 @@
+services:
+  hexapod-autonomy:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        ROS_DISTRO: humble
+    image: hexapod-autonomy:humble
+    container_name: hexapod-autonomy
+    network_mode: host
+    privileged: true
+    restart: unless-stopped
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    devices:
+      - /dev/i2c-1:/dev/i2c-1
+      - /dev/gpiomem:/dev/gpiomem
+      - /dev/spidev0.0:/dev/spidev0.0
+      - /dev/spidev0.1:/dev/spidev0.1
+    command: ["ros2", "launch", "hexapod_autonomy", "autonomous_startup.launch.py"]

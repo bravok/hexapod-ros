@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hexapod_autonomy</name>
+  <version>0.1.0</version>
+  <description>Autonomous operation bringup for Freenove Big Hexapod on ROS2.</description>
+  <maintainer email="you@example.com">Kris</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
